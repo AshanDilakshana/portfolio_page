@@ -1,25 +1,27 @@
-
 import React from 'react'
 import { motion } from 'framer-motion'
 
 export default function BackgroundFX() {
   return (
-    <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden">
+    <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden bg-slate-50 dark:bg-[#0b0b12]">
+      {/* Primary Brand Blob */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.5 }}
-        transition={{ duration: 1.2 }}
-        className="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, rgba(139,92,246,0.6), transparent)' }}
+        animate={{ opacity: 0.3 }}
+        transition={{ duration: 1.5 }}
+        className="absolute -top-32 -left-24 w-[600px] h-[600px] rounded-full blur-[100px]"
+        style={{ background: 'radial-gradient(closest-side, rgba(124,58,237,0.4), transparent)' }}
       />
+      {/* Secondary Accent Blob (Cyan/Teal) */}
       <motion.div
-        initial={{ y: 30, opacity: 0.0 }}
-        animate={{ y: -10, opacity: 0.35 }}
-        transition={{ duration: 2, repeat: Infinity, repeatType: 'mirror' }}
-        className="absolute -bottom-24 -right-20 w-[560px] h-[560px] rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, rgba(124,58,237,0.6), transparent)' }}
+        initial={{ y: 30, opacity: 0 }}
+        animate={{ y: -20, opacity: 0.2 }}
+        transition={{ duration: 3, repeat: Infinity, repeatType: 'mirror', ease: "easeInOut" }}
+        className="absolute bottom-10 -right-20 w-[500px] h-[500px] rounded-full blur-[100px]"
+        style={{ background: 'radial-gradient(closest-side, rgba(14,165,233,0.3), transparent)' }}
       />
-      <div className="absolute inset-0 bg-grid pointer-events-none" />
+      {/* Very Subtle dot grid */}
+      <div className="absolute inset-0 bg-dot pointer-events-none opacity-40 dark:opacity-60" />
     </div>
   )
 }

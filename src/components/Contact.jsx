@@ -123,19 +123,19 @@ export default function Contact() {
       </motion.h2>
 
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="card p-6"
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="glass-panel p-6 sm:p-8 max-w-2xl mx-auto"
       >
         <form className="grid gap-3" onSubmit={onSubmit} noValidate>
-          <label className="grid gap-1">
-            <span className="text-sm opacity-80">Name</span>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Name</span>
             <input
               name="name"
               value={form.name}
               onChange={onChange}
-              className="rounded-xl px-3 py-2 bg-transparent border border-white/10 outline-none"
+              className="rounded-xl px-4 py-3 bg-white/50 dark:bg-black/20 border border-slate-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-transparent transition-all duration-300 text-slate-800 dark:text-slate-100 placeholder-slate-400"
               placeholder="Your name"
               maxLength={80}
               autoComplete="name"
@@ -143,14 +143,14 @@ export default function Contact() {
             />
           </label>
 
-          <label className="grid gap-1">
-            <span className="text-sm opacity-80">Email</span>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Email</span>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={onChange}
-              className="rounded-xl px-3 py-2 bg-transparent border border-white/10 outline-none"
+              className="rounded-xl px-4 py-3 bg-white/50 dark:bg-black/20 border border-slate-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-transparent transition-all duration-300 text-slate-800 dark:text-slate-100 placeholder-slate-400"
               placeholder="you@example.com"
               required
               autoComplete="email"
@@ -159,13 +159,13 @@ export default function Contact() {
             />
           </label>
 
-          <label className="grid gap-1">
-            <span className="text-sm opacity-80">Subject</span>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Subject</span>
             <input
               name="subject"
               value={form.subject}
               onChange={onChange}
-              className="rounded-xl px-3 py-2 bg-transparent border border-white/10 outline-none"
+              className="rounded-xl px-4 py-3 bg-white/50 dark:bg-black/20 border border-slate-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-transparent transition-all duration-300 text-slate-800 dark:text-slate-100 placeholder-slate-400"
               placeholder="Project inquiry, collaboration, etc."
               required
               maxLength={120}
@@ -173,14 +173,14 @@ export default function Contact() {
             />
           </label>
 
-          <label className="grid gap-1">
-            <span className="text-sm opacity-80">Message</span>
+          <label className="grid gap-1.5">
+            <span className="text-sm font-medium text-slate-700 dark:text-slate-300 ml-1">Message</span>
             <textarea
               name="message"
               rows={6}
               value={form.message}
               onChange={onChange}
-              className="rounded-xl px-3 py-2 bg-transparent border border-white/10 outline-none"
+              className="rounded-xl px-4 py-3 bg-white/50 dark:bg-black/20 border border-slate-200 dark:border-white/10 outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-transparent transition-all duration-300 text-slate-800 dark:text-slate-100 placeholder-slate-400 resize-none"
               placeholder="Hi! I’d like to collaborate…"
               required
               maxLength={8000}

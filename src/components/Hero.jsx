@@ -60,9 +60,12 @@ export default function About() {
           className="space-y-6"
         >
           {/* Name tag */}
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/30 dark:bg-white/5 backdrop-blur px-3 py-1 shadow-md">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-sm font-medium">Ashan Dilakshana</span>
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-md px-4 py-1.5 shadow-sm">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+            </span>
+            <span className="text-sm font-semibold tracking-wide text-slate-800 dark:text-slate-200">Ashan Dilakshana</span>
           </div>
 
           {/* Typing line */}
@@ -72,46 +75,44 @@ export default function About() {
           </p>
 
           {/* Description */}
-          <div className="card p-6">
-            <p className="opacity-80">
-              I’m Ashan Dilakshana, a full-stack software engineer who loves
-              crafting elegant, performant applications. I focus on React,
-              motion design, and AI-driven solutions - turning complex ideas
-              into smooth, modern interactions.
+          <div className="glass-panel p-6 sm:p-8 rounded-3xl relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed relative z-10">
+              I’m a full-stack software engineer passionate about crafting elegant, performant applications. I specialize in <span className="font-medium text-brand-600 dark:text-brand-400">React</span>, motion design, and <span className="font-medium text-brand-600 dark:text-brand-400">AI-driven solutions</span>, translating complex problems into seamless, modern user experiences.
             </p>
           </div>
-          <div className="flex gap-4 mt-4  s ">
+          <div className="flex gap-4 mt-6 items-center">
             <a
               href="https://github.com/AshanDilakshana"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl border border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition"
+              className="p-2.5 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <Github size={22} />
+              <Github size={20} />
             </a>
             <a
               href="https://www.linkedin.com/in/ashan-dikakshana-ranasingha-bb1391182/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl border border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition"
+              className="p-2.5 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <Linkedin size={22} />
+              <Linkedin size={20} />
             </a>
             <a
               href="https://www.instagram.com/s_h_a_n___x___dr?igsh=MWltYjNvOHg1dDhvMA=="
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl border border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition"
+              className="p-2.5 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <Instagram size={22} />
+              <Instagram size={20} />
             </a>
             <a
               href="https://www.facebook.com/share/1BJLxVt27C/"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-xl border border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition"
+              className="p-2.5 rounded-full border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <Facebook size={22} />
+              <Facebook size={20} />
             </a>
           </div>
           {/* Action Buttons */}
@@ -134,15 +135,21 @@ export default function About() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="relative"
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="relative group"
         >
-          <img
-            src="/ashan-portrait-enhanced1.png"
-            alt="Ashan Dilakshana"
-            className="w-full max-w-md mx-auto rounded-3xl border border-white/10 shadow-2xl object-cover"
-          />
-          <div className="absolute -z-10 -inset-6 blur-3xl opacity-40 bg-gradient-to-tr from-brand-400 to-brand-700 rounded-[36px]" />
+          <motion.div 
+            animate={{ y: [0, -10, 0] }} 
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="relative z-10"
+          >
+            <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/20 to-transparent rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500" />
+            <img
+              src="/ashan-portrait-enhanced1.png"
+              alt="Ashan Dilakshana"
+              className="w-full max-w-md mx-auto rounded-3xl border border-white/40 dark:border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] object-cover relative z-10 transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          </motion.div>
         </motion.div>
       </div>
     </section>

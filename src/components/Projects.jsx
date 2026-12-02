@@ -49,61 +49,68 @@ export default function Projects() {
   return (
     <section id="projects" className="py-16">
       <h2 className="section-title">My Projects</h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6 md:gap-8">
         {PROJECTS.map((p, i) => (
-          <motion.a
-            whileHover={{ rotateX: -2, rotateY: 2, translateY: -2 }}
-            target="_blank"
-            href={p.link}
+          <motion.div
             key={p.name}
-            className="card p-5 hover:shadow-2xl transition-transform will-change-transform"
-            initial={{ opacity: 0, y: 10 }}
+            className="group glass-panel overflow-hidden flex flex-col h-full"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
           >
             {/* Project Image */}
-            <div className="aspect-video rounded-xl overflow-hidden border border-white/10 mb-3">
+            <div className="relative aspect-video overflow-hidden border-b border-black/5 dark:border-white/10">
+              <div className="absolute inset-0 bg-brand-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 mix-blend-overlay" />
               <img
                 src={p.image}
                 alt={p.name}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 z-20 pointer-events-none" />
             </div>
 
-            <h3 className="font-semibold">{p.name}</h3>
-            <p className="text-sm opacity-80 mt-1">{p.description}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {p.tags.map((t) => (
-                <span
-                  key={t}
-                  className="text-xs px-2 py-1 rounded-full border border-white/10"
+            {/* Content */}
+            <div className="p-6 flex flex-col flex-grow">
+              <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                {p.name}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed flex-grow">
+                {p.description}
+              </p>
+              
+              <div className="mt-5 flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 shadow-sm"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              {/* Buttons */}
+              <div className="mt-6 flex gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
+                <a
+                  href={p.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="primary-btn flex-1 text-center"
                 >
-                  {t}
-                </span>
-              ))}
+                  Live Demo
+                </a>
+                <a
+                  href={p.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="soft-btn flex-1 text-center"
+                >
+                  Source Code
+                </a>
+              </div>
             </div>
-
-            {/* Buttons */}
-            <div className="mt-4 flex gap-3">
-              <a
-                href={p.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="primary-btn text-sm"
-              >
-                Demo
-              </a>
-              <a
-                href={p.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="soft-btn text-sm"
-              >
-                GitHub
-              </a>
-            </div>
-          </motion.a>
+          </motion.div>
         ))}
       </div>
     </section>

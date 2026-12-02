@@ -57,19 +57,20 @@ export default function Skills() {
     <section id="skills" className="py-16">
       <h2 className="section-title">Skills</h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+      <div className="flex flex-wrap justify-center gap-3 md:gap-4 mt-8">
         {SKILLS.map((s, i) => (
           <motion.div
             key={s.name}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.03 }}
-            className="card px-4 py-3 text-sm flex items-center gap-3"
+            transition={{ delay: i * 0.04, ease: "easeOut" }}
+            className="group relative flex items-center gap-3 px-5 py-3 rounded-full bg-white/60 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(124,58,237,0.12)] cursor-default"
             title={s.name}
           >
-            <s.Icon className="w-5 h-5 opacity-90" />
-            <span>{s.name}</span>
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-500/0 via-brand-500/5 to-brand-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <s.Icon className="w-5 h-5 text-slate-600 dark:text-slate-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors duration-300 relative z-10" />
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 relative z-10">{s.name}</span>
           </motion.div>
         ))}
       </div>
